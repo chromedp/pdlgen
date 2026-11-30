@@ -1,4 +1,17 @@
-# pdlgen
+<div align="center">
+  <img src="https://raw.githubusercontent.com/chromedp/logo/main/chromedp.svg" alt="chromedp logo" height="120">
+</div>
+
+<div align="center">
+  <a href="#installing" title="Installing">Installing</a> |
+  <a href="#using" title="Using">Using</a> |
+  <a href="#how-it-works" title="How it works">How it works</a> |
+  <a href="#releases" title="Releases">Releases</a> |
+  <a href="#supported-go-versions" title="Supported Go versions">Supported Go versions</a> |
+  <a href="#documents" title="Documents">Documents</a>
+</div>
+
+<br/>
 
 `pdlgen` generates Go code for the commands, events and types of the
 [Chrome DevTools Protocol][devtools-protocol]. It is a core component of the
@@ -6,6 +19,10 @@
 Its aim is to produce
 [type safe, fast, efficient, idiomatic Go code][cdproto] that any Go program can
 use to drive Chrome.
+
+[![Unit Tests][pdlgen-ci-status]][pdlgen-ci]
+[![Go Reference][goref-pdlgen-status]][goref-pdlgen]
+[![Discord Discussion][discord-status]][discord]
 
 Every issue and every pull request for the `cdproto` package belongs in this
 repository. None belongs in the `cdproto` repository, because `cdproto` is
@@ -133,3 +150,10 @@ the tag on Go 1.27. See
 [chromium-src]: https://chromium.googlesource.com/chromium/src.git
 [cdproto-godoc]: https://godoc.org/github.com/chromedp/cdproto
 [text-template]: https://pkg.go.dev/text/template
+
+[pdlgen-ci]: https://github.com/chromedp/pdlgen/actions/workflows/test.yml (Unit Tests)
+[pdlgen-ci-status]: https://github.com/chromedp/pdlgen/actions/workflows/test.yml/badge.svg (Unit Tests)
+[goref-pdlgen]: https://pkg.go.dev/github.com/chromedp/pdlgen
+[goref-pdlgen-status]: https://pkg.go.dev/badge/github.com/chromedp/pdlgen.svg
+[discord]: https://discord.gg/WDWAgXwJqN "Discord Discussion"
+[discord-status]: https://img.shields.io/discord/829150509658013727.svg?label=Discord&logo=Discord&colorB=7289da&style=flat-square "Discord Discussion"
