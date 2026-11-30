@@ -218,12 +218,11 @@ func (fb fileBuffers) get(s string, pkgName string, d *pdl.Domain, domains []*pd
 
 	// add import map
 	importMap := map[string]string{
-		"encoding/json":               "",
-		"fmt":                         "",
-		"iter":                        "",
-		basePkg + "/cdp":              "",
-		basePkg + "/cdp/jsonv2":       "jsonv2",
-		"github.com/chromedp/sysutil": "",
+		"encoding/json":         "",
+		"fmt":                   "",
+		"iter":                  "",
+		basePkg + "/cdp":        "",
+		basePkg + "/cdp/jsonv2": "jsonv2",
 	}
 	// add io only for cdp package
 	if pkgName == "cdp" {
