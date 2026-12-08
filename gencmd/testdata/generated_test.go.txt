@@ -11,6 +11,7 @@ import (
 	"github.com/chromedp/cdproto/input"
 	"github.com/chromedp/cdproto/network"
 	"github.com/chromedp/cdproto/page"
+	"github.com/chromedp/cdproto/runtime"
 )
 
 // ptr returns a pointer to a copy of v. The generated code supports Go 1.25,
@@ -241,6 +242,36 @@ func TestPointerNumber(t *testing.T) {
 	// a result is read and not written, so its number is plain
 	if res.Quality != 0 {
 		t.Errorf("expected quality 0, got: %d", res.Quality)
+	}
+}
+
+// TestCallArgumentKeepsEmptyValues checks that a value of any type is left out
+// of the message only when it is nil. A value that encodes as "", null, {} or
+// [] stays in the message. If the value is left out, the browser passes
+// undefined to the function.
+func TestCallArgumentKeepsEmptyValues(t *testing.T) {
+	for _, test := range []struct {
+		name string
+		v    runtime.CallArgument
+		want string
+	}{
+		{"nil", runtime.CallArgument{}, `{}`},
+		{"empty string", runtime.CallArgument{Value: jsonv2.Value(`""`)}, `{"value":""}`},
+		{"null", runtime.CallArgument{Value: jsonv2.Value(`null`)}, `{"value":null}`},
+		{"empty object", runtime.CallArgument{Value: jsonv2.Value(`{}`)}, `{"value":{}}`},
+		{"empty array", runtime.CallArgument{Value: jsonv2.Value(`[]`)}, `{"value":[]}`},
+		{"string", runtime.CallArgument{Value: jsonv2.Value(`"x"`)}, `{"value":"x"}`},
+		{"zero", runtime.CallArgument{Value: jsonv2.Value(`0`)}, `{"value":0}`},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			b, err := jsonv2.Marshal(test.v)
+			if err != nil {
+				t.Fatalf("expected no error, got: %v", err)
+			}
+			if string(b) != test.want {
+				t.Errorf("expected %s, got: %s", test.want, b)
+			}
+		})
 	}
 }
 

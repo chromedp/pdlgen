@@ -68,6 +68,16 @@ domain Input
     parameters
       array of TouchPoint touchPoints
 
+# Runtime domain.
+domain Runtime
+  # An argument of a function call.
+  type CallArgument extends object
+    properties
+      # A primitive value or a serializable JavaScript object.
+      optional any value
+      # A primitive value that JSON cannot hold.
+      optional string unserializableValue
+
 # Page domain.
 domain Page
   # Captures a screenshot.

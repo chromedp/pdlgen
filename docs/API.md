@@ -126,6 +126,11 @@ session returns. A caller reads it with `errors.As`.
 - A required parameter has no `omitempty` or `omitzero` in its tag. An optional
   parameter has `omitempty,omitzero`, so a zero value is left out of the
   message.
+- An optional field of the protocol type `any` is a `jsonv2.Value` with the tag
+  `omitzero` and no `omitempty`. A `nil` value is left out of the message. The
+  values `""`, `null`, `{}` and `[]` stay in it, so a `runtime.CallArgument`
+  can send them. See
+  `docs/decisions/2026-12-09-a-raw-json-value-is-left-out-only-when-nil.md`.
 - An optional boolean in the parameters of a command is a `*bool`. A plain
   `bool` cannot say "leave it out". The protocol has 137 optional booleans in
   the parameters of commands, and some of them have the default true, so a zero

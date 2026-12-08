@@ -225,6 +225,12 @@ func GoEmptyValue(t *pdl.Type, d *pdl.Domain, domains []*pdl.Domain) string {
 // always holds it. A binary value is a byte slice, which the JSON package
 // encodes as base64 without a tag.
 //
+// A value of any type is a raw JSON value, and its tag has omitzero without
+// omitempty. Only a nil value is then left out of the message. With omitempty,
+// the JSON package also leaves out a value that encodes as "", null, {} or [].
+// The browser reads the absent field as undefined, so a call argument with the
+// value "" reached the function as undefined.
+//
 // An optional number or integer that is listed in pointerNumbers is a pointer
 // in the same way. The key names the struct, as structKey returns it, and is
 // empty for a struct that has no such fields.
@@ -245,6 +251,8 @@ func StructDef(types []*pdl.Type, d *pdl.Domain, domains []*pdl.Domain, noExpose
 			goType = "*" + goType
 		case (omitOnlyWhenOptional && !typ.Optional) || (typ.Type == pdl.TypeBoolean):
 			omit = ""
+		case goType == GoEnumType(pdl.TypeAny):
+			omit = ",omitzero"
 		}
 		s.WriteString("\n\t" + GoName(typ, noExposeOverride) + " " + goType)
 		// add json tag

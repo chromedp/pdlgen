@@ -188,6 +188,11 @@ func TestGoGenerator(t *testing.T) {
 			t.Errorf("expected output to contain %q, got:\n%s", want, got)
 		}
 	}
+	// a value of any type keeps "", null, {} and [] in the message, so its tag
+	// has omitzero without omitempty
+	if got := files["cdproto.go"].String(); !strings.Contains(got, "Params jsonv2.Value `json:\"params,omitzero\"`") {
+		t.Errorf("expected the params of a message to have only omitzero, got:\n%s", got)
+	}
 	// the package comment of the root package says what it is, and does not call
 	// it a domain
 	if got := files["cdproto.go"].String(); !strings.Contains(got, "// Package cdproto holds the types of the Chrome DevTools Protocol that no") || strings.Contains(got, "domain.\n") {

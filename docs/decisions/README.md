@@ -36,3 +36,4 @@ is wrong, and it prints the row to add.
 | 2026-10-04 | [An optional number can be a pointer, from a table](2026-10-04-an-optional-number-can-be-a-pointer.md) | Decided |
 | 2026-10-06 | [The subpackage cdp/jsonv2 hides the JSON package, so that cdproto builds with Go 1.25](2026-10-06-the-subpackage-cdp-jsonv2-hides-the-json-package.md) | Amends 2026-10-03-the-generated-code-uses-encoding-json-v2.md |
 | 2026-10-06 | [A new Chromium version alone makes no release](2026-10-06-a-new-chromium-version-alone-makes-no-release.md) | Amends 2026-10-03-the-update-workflow-tags-cdproto-daily.md |
+| 2026-12-09 | [A raw JSON value is left out only when it is nil](2026-12-09-a-raw-json-value-is-left-out-only-when-nil.md) | Decided |

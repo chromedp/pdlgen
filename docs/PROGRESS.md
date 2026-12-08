@@ -44,6 +44,13 @@ was the first release with `cdp/jsonv2`. See
 `decisions/2026-10-06-the-subpackage-cdp-jsonv2-hides-the-json-package.md` and
 `decisions/2026-10-06-a-new-chromium-version-alone-makes-no-release.md`.
 
+On 2026-12-09 an optional field of the type `any` stopped having `omitempty` in
+its tag. Before, a `runtime.CallArgument` with the value `""`, `null`, `{}` or
+`[]` reached the function as `undefined`, and `chromedp.SetValue(sel, "")`
+failed. The change touches the tags of 26 fields. See
+`decisions/2026-12-09-a-raw-json-value-is-left-out-only-when-nil.md`. `cdproto`
+needs a new release, and then `chromedp` moves to it.
+
 ## Waiting
 
 - The open questions at the end of [`PLAN.md`](PLAN.md) wait for the maintainer.
